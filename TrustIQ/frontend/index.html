@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TrustIQ is an AI-powered Fake News Detection System.">
+    <title>TrustIQ | Fake News Detection System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Trust<span>IQ</span></div>
+        <div class="nav-links">
+            <a href="admin.html">Admin Portal</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="hero">
+            <h1>AI-Powered Fake News Detection</h1>
+            <p>Paste any news article below and let our advanced machine learning models verify its authenticity instantly.</p>
+        </div>
+
+        <div class="glass-panel main-panel">
+            <div class="input-group">
+                <label for="news-input">News Article Content</label>
+                <textarea id="news-input" placeholder="Paste the full text of the news article here..." rows="8"></textarea>
+                <div id="error-message" class="error-msg hidden">Please enter some text to analyze.</div>
+            </div>
+
+            <button id="check-btn" class="btn-primary">
+                <span class="btn-text">Check News</span>
+                <span class="loader hidden"></span>
+            </button>
+
+            <div id="result-section" class="result-card hidden">
+                <div class="result-header">
+                    <h2>Analysis Result: <span id="prediction-badge" class="badge"></span></h2>
+                </div>
+                
+                <div class="risk-meter">
+                    <div class="risk-label">
+                        <span>Model Confidence / Risk Level</span>
+                        <span id="confidence-text">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="confidence-fill" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+                <p id="result-details" class="result-details">The confidence score represents the AI model's certainty regarding the prediction.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

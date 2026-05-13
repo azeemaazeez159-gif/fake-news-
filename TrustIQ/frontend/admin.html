@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustIQ Admin | Retrain Model</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Trust<span>IQ</span> <span class="admin-badge">ADMIN</span></div>
+        <div class="nav-links">
+            <a href="index.html">Back to App</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="login-section" class="glass-panel admin-panel">
+            <h2>Admin Login</h2>
+            <div class="input-group mt-4">
+                <label for="admin-password">Password (hint: admin123)</label>
+                <input type="password" id="admin-password" placeholder="Enter admin password">
+                <div id="login-error" class="error-msg hidden">Incorrect password.</div>
+            </div>
+            <button id="login-btn" class="btn-primary mt-4">Login</button>
+        </div>
+
+        <div id="dashboard-section" class="glass-panel admin-panel hidden">
+            <h2>Model Management</h2>
+            <p class="subtitle" style="color: var(--text-muted); margin-top: 0.5rem; margin-bottom: 1.5rem;">Upload a new dataset (CSV format with title, full_text, label) to retrain the ML model.</p>
+            
+            <div class="upload-area" id="upload-area">
+                <input type="file" id="csv-file" accept=".csv" class="hidden">
+                <button id="select-file-btn" class="btn-secondary" style="margin: 0 auto;">Select CSV File</button>
+                <span id="file-name" class="file-name">No file selected</span>
+            </div>
+
+            <button id="retrain-btn" class="btn-primary" disabled>
+                <span class="btn-text">Retrain Model</span>
+                <span class="loader hidden"></span>
+            </button>
+
+            <div id="retrain-result" class="result-card hidden mt-4">
+                <h3 id="retrain-msg"></h3>
+                <p id="accuracy-display" style="color: var(--text-muted); margin-top: 0.5rem;"></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
